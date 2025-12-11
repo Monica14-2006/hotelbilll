@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width>, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            text-align: center;
+            margin-top:auto;
+
+        }
+        h2{
+            font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            background-color:blue;
+            color:aqua;
+            width: 300px;
+            margin: auto;
+            font-size:20px;
+        }
+        label{
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <h2>Hotel Billing system</h2>
+    <label>roomtype:
+        <select name="" id="roomType">
+            <option value="single">Single(rs.500/night)
+
+            </option>
+            <option value="double">Double(rs.1000/night)
+
+            </option>
+            <option value="family">Family(rs.1500/night)
+
+            </option>
+            <option value="Suite">Suite(rs.3500/night)
+
+            </option>
+        </select>
+    </label>
+    <br><br>
+    <label for="">Number of nights:<input id="Nights" type="Number" value="1"min="1"></label><br><br>
+    <label for=""><input type="checkbox" id="breakfast">breakfast(rs.220 per person)</label><br><br>
+    <label for=""><input type="checkbox" id="laundry">laundry(rs.100)</label><br><br>
+    <label for=""><input type="checkbox" id="transport">transport(rs.500)</label><br><br>
+    
+    
+    <button id="calculate">calculate bill</button>
+    <h3>Invoice</h3>
+    <pre id="Invoice"></pre>
+    <script>
+        const roomType=document.getElementById('roomType');
+        const Nights=document.getElementById('Nights');
+        const breakfast=document.getElementById('breakfast');
+        
+        const laundry=document.getElementById('laundry');
+        const transport=document.getElementById('transport');
+        const calculate=document.getElementById('calculate');
+        const invoice=document.getElementById('Invoice');
+        
+        const roomPrices={
+            single:500,
+            double:1000,
+            family:2500,
+            suite:3500,
+        };
+        calculate.addEventListener('click',function(){
+            const n=Number(Nights.value);
+            if(Number.isNaN(n)||n<1){
+                invoice.textContent='enter valid number of Nights';
+                return;
+            }
+            const selectedRoom=roomType.value;
+            const roomRate=roomPrices[selectedRoom];
+            const roomCost=roomRate*n;
+            const breakfastCost=breakfast.checked? 220*n:0;
+            const laundryCost=laundry.checked? 100:0;
+            const transportCost=transport.checked? 500.0:0;
+            
+           
+            const subtotal=roomCost+breakfastCost+laundryCost+transportCost;
+
+            const Tax=(subtotal*0.12);
+
+            const grandtotal = subtotal+Tax
+            
+            let txt='';
+            txt += `roomType:${selectedRoom} @${roomRate}/Nights\n`;
+        txt += `Nights: ${n}\n`;
+            txt += `roomCost:${roomCost}\n\n`;
+            txt +=`Breakfast:${breakfastCost}\n\n`;
+        
+            
+            txt += `Transport:${transportCost}\n`;
+            txt += `Laundry:${laundryCost}\n`;
+            txt += `Subtotal:${subtotal}\n`;
+            txt+= `Tax:${Tax}\n`;
+            txt += `Grand total:${grandtotal}\n`;
+
+            invoice.textContent=txt;
+            
+        });
+    </script>
